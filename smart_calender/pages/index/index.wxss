@@ -1,0 +1,23 @@
+.container {
+  padding: 30rpx;
+}
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 0 20rpx rgba(0, 0, 0, 0.05);
+}
+.title {
+  font-size: 32rpx;
+  color: #333333;
+  margin-bottom: 30rpx;
+}
+.btn {
+  width: 100%;
+  margin-top: 20rpx;
+}
+.result {
+  display: block;
+  margin-top: 30rpx;
+  color: #666666;
+}
