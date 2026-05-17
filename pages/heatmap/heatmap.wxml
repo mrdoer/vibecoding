@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="page-inner">
+    <view class="header-panel">
+      <text class="title">{{plan.name}}</text>
+      <text class="subtitle">{{plan.frequencyLabel}} · {{plan.cost}}h</text>
+    </view>
+
+    <view class="info-card card">
+      <text class="info-label">本月已打卡</text>
+      <text class="info-value">{{totalActive}} 天</text>
+    </view>
+
+    <view class="calendar-title">{{yearMonth}} 热力图</view>
+    <view class="weekday-row">
+      <block wx:for="{{weekdayLabels}}" wx:key="index">
+        <text class="weekday-cell">{{item}}</text>
+      </block>
+    </view>
+
+    <view class="heatmap-grid">
+      <block wx:for="{{days}}" wx:key="index">
+        <view
+          class="day-cell {{item.blank ? 'day-empty' : ''}} {{item.active ? 'day-active' : ''}}"
+          style="background-color: {{item.active ? 'rgba(76,175,80,' + item.intensity + ')' : 'transparent'}}"
+        >
+          <text>{{!item.blank ? item.label : ''}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="legend">绿色方块表示已打卡，颜色深度与时长相关。</view>
+  </view>
+</view>

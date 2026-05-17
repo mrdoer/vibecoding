@@ -1,7 +1,0 @@
-<view class="container">
-  <view class="card">
-    <text class="title">欢迎来到 VibeCoding 小程序</text>
-    <button class="btn" bindtap="onTapButton">点击我</button>
-    <text class="result">{{result}}</text>
-  </view>
-</view>

@@ -1,0 +1,101 @@
+<view class="page">
+  <view class="page-inner">
+    <view class="header-panel">
+      <view>
+        <view class="title">打卡计划</view>
+        <view class="subtitle">共 {{totalStats.planCount}} 个计划，今日可打卡 {{totalStats.dueCount}} 个</view>
+      </view>
+      <view class="header-actions">
+        <button class="settings-button" bindtap="handleSettings">
+          <text class="settings-icon">⚙️</text>
+        </button>
+        <button class="create-button button-primary" bindtap="handleAddPlan">添加计划</button>
+      </view>
+    </view>
+
+    <view class="stats-panel card">
+      <view class="stats-item">
+        <text class="stats-label">完成率</text>
+        <text class="stats-value">{{totalStats.overallRate}}%</text>
+      </view>
+      <view class="stats-note">左滑任务可操作 · 点击可打卡</view>
+    </view>
+
+    <block wx:for="{{groups}}" wx:key="id">
+      <view class="section">
+        <view class="group-title" style="border-color: {{item.color}}">
+          {{item.name}}
+          <text wx:if="{{item.plans.length}}" class="group-count">{{item.plans.length}}项</text>
+        </view>
+        <block wx:if="{{item.plans.length}}">
+          <block wx:for="{{item.plans}}" wx:key="id" wx:for-item="planItem">
+            <view class="swipe-container">
+              <view class="swipe-actions">
+                <block wx:for="{{['undo','edit','delete','heatmap']}}" wx:key="*this" wx:for-item="act">
+                  <view class="operate-btn {{act}}" bindtap="handleOperate" data-action="{{act}}" data-id="{{planItem.id}}">
+                    <text wx:if="{{act === 'undo'}}">↩️</text>
+                    <text wx:elif="{{act === 'edit'}}">✏️</text>
+                    <text wx:elif="{{act === 'delete'}}">🗑️</text>
+                    <text wx:elif="{{act === 'heatmap'}}">🔥</text>
+                    <text class="operate-label">{{act === 'undo' ? '撤销' : act === 'edit' ? '编辑' : act === 'delete' ? '删除' : '热图'}}</text>
+                  </view>
+                </block>
+              </view>
+              <view class="swipe-content" style="transform: translateX({{planItem.translateX}}px); border-left: 6rpx solid {{item.color}}"
+                data-id="{{planItem.id}}"
+                bindtap="handleCheckIn"
+                bindtouchstart="onTouchStart"
+                catchtouchmove="onTouchMove"
+                bindtouchend="onTouchEnd"
+              >
+                <view class="plan-row">
+                  <text class="plan-name">{{planItem.name}}</text>
+                  <text class="plan-action">{{planItem.due ? (planItem.checked ? '已打卡' : '打卡') : '非打卡日'}}</text>
+                </view>
+                <view class="plan-meta">{{planItem.frequencyLabel}} · {{planItem.cost}}h</view>
+                <view class="plan-status">连续 {{planItem.streak}} 天 · 完成率 {{planItem.completionRate}}%</view>
+              </view>
+            </view>
+          </block>
+        </block>
+        <view wx:else class="empty-group">当前分组暂无计划</view>
+      </view>
+    </block>
+
+    <block wx:if="{{groups.length === 0}}">
+      <view class="empty-state">今天没有可打卡计划，试试新增一个计划</view>
+    </block>
+
+    <!-- 设置菜单模态框 -->
+    <view class="modal-overlay" wx:if="{{showSettingsModal}}" bindtap="handleCloseSettings">
+      <view class="modal-content" catchtap="preventModalClose">
+        <view class="modal-header">
+          <text class="modal-title">设置</text>
+          <text class="modal-close" bindtap="handleCloseSettings">✕</text>
+        </view>
+        <view class="modal-body">
+          <view class="menu-item" bindtap="handleManageGroups">
+            <text class="menu-icon">📁</text>
+            <text class="menu-text">分组管理</text>
+            <text class="menu-arrow">›</text>
+          </view>
+          <view class="menu-item" bindtap="handleManagePlans">
+            <text class="menu-icon">📋</text>
+            <text class="menu-text">计划管理</text>
+            <text class="menu-arrow">›</text>
+          </view>
+          <view class="menu-item" bindtap="handleBackfillRecords">
+            <text class="menu-icon">📅</text>
+            <text class="menu-text">补签</text>
+            <text class="menu-arrow">›</text>
+          </view>
+          <view class="menu-item" bindtap="handleViewHistory">
+            <text class="menu-icon">📊</text>
+            <text class="menu-text">历史记录</text>
+            <text class="menu-arrow">›</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

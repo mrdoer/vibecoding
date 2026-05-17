@@ -1,0 +1,43 @@
+<view class="page">
+  <view class="page-inner">
+    <view class="header">
+      <text class="title">计划管理</text>
+      <button class="add-button button-primary" bindtap="handleAddPlan">添加计划</button>
+    </view>
+
+    <block wx:for="{{groups}}" wx:key="id">
+      <view class="section">
+        <view class="group-title" style="border-color: {{item.color}}">{{item.name}}</view>
+        <block wx:if="{{item.plans.length}}">
+          <block wx:for="{{item.plans}}" wx:key="id" wx:for-item="planItem">
+            <view class="swipe-container">
+              <view class="swipe-actions">
+                <block wx:for="{{['edit','delete','heatmap']}}" wx:key="*this" wx:for-item="act">
+                  <view class="operate-btn {{act}}" bindtap="handleOperate" data-action="{{act}}" data-id="{{planItem.id}}">
+                    <text wx:if="{{act === 'edit'}}">✏️</text>
+                    <text wx:elif="{{act === 'delete'}}">🗑️</text>
+                    <text wx:elif="{{act === 'heatmap'}}">🔥</text>
+                    <text class="operate-label">{{act === 'edit' ? '编辑' : act === 'delete' ? '删除' : '热图'}}</text>
+                  </view>
+                </block>
+              </view>
+              <view class="swipe-content" style="transform: translateX({{planItem.translateX}}px)"
+                data-id="{{planItem.id}}"
+                bindtouchstart="onTouchStart"
+                catchtouchmove="onTouchMove"
+                bindtouchend="onTouchEnd"
+              >
+                <view class="plan-color" style="background: {{item.color}}"></view>
+                <view class="plan-info">
+                  <text class="plan-name">{{planItem.name}}</text>
+                  <text class="plan-meta">{{planItem.frequencyLabel}} · {{planItem.cost}}h · 打卡{{planItem.totalRecords}}次</text>
+                </view>
+              </view>
+            </view>
+          </block>
+        </block>
+        <view wx:else class="empty-group">当前分组暂无计划</view>
+      </view>
+    </block>
+  </view>
+</view>

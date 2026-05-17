@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/plan/plan",
+    "pages/heatmap/heatmap",
+    "pages/groups/groups",
+    "pages/history/history",
+    "pages/backfill/backfill",
+    "pages/plans/plans"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "打卡计划",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f5f9"
+  },
+  "lazyCodeLoading": "requiredComponents"
+}

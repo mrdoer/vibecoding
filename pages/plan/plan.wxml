@@ -1,0 +1,86 @@
+<view class="page">
+  <view class="page-inner">
+    <view class="header-panel">
+      <text class="title">{{title}}</text>
+    </view>
+
+    <view class="form-card card">
+      <view class="form-row">
+        <text class="field-label">计划名称</text>
+        <input class="field-input" placeholder="例如：早起读书" value="{{name}}" bindinput="handleNameInput" />
+      </view>
+
+      <view class="form-row">
+        <text class="field-label">分组</text>
+        <picker mode="selector" range="{{groups}}" range-key="name" value="{{groupIndex}}" bindchange="handleGroupChange">
+          <view class="picker-value">{{groups[groupIndex].name || '请选择分组'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-row">
+        <text class="field-label">新建分组</text>
+        <input class="field-input" placeholder="填写后将创建新分组" value="{{newGroupName}}" bindinput="handleNewGroupInput" />
+      </view>
+
+      <view class="form-row frequency-row">
+        <text class="field-label">频次</text>
+        <radio-group bindchange="handleFrequencyChange">
+          <block wx:for="{{frequencyOptions}}" wx:key="value">
+            <label class="radio-item">
+              <radio value="{{item.value}}" checked="{{item.value === frequencyType}}" />
+              <text>{{item.label}}</text>
+            </label>
+          </block>
+        </radio-group>
+      </view>
+
+      <view wx:if="{{frequencyType === 'weeklyDay'}}" class="form-row">
+        <text class="field-label">周几</text>
+        <view class="checkbox-list">
+          <block wx:for="{{weekdayOptions}}" wx:key="value" wx:for-index="idx">
+            <view class="checkbox-item" bindtap="handleToggleWeekday" data-idx="{{idx}}">
+              <view class="checkbox-custom {{dayOfWeek.indexOf(idx) !== -1 ? 'checked' : ''}}">
+                <text class="checkmark">✓</text>
+              </view>
+              <text>{{item.label}}</text>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <view wx:if="{{frequencyType === 'monthly'}}" class="form-row">
+        <text class="field-label">每月几号</text>
+        <picker mode="selector" range="{{monthlyOptions}}" value="{{monthlyIndex}}" bindchange="handleMonthlyChange">
+          <view class="picker-value">{{monthlyOptions[monthlyIndex]}}</view>
+        </picker>
+      </view>
+
+      <view class="form-row">
+        <text class="field-label">时长 (小时)</text>
+        <input class="field-input" type="number" value="{{cost}}" bindinput="handleCostInput" />
+      </view>
+
+      <view class="form-row column">
+        <text class="field-label">颜色</text>
+        <view class="color-selector">
+          <scroll-view class="gradient-bar" scroll-x enhanced show-scrollbar="{{false}}">
+            <view class="gradient-inner">
+              <block wx:for="{{gradientColors}}" wx:key="item" wx:for-index="idx">
+                <view
+                  class="gradient-cell"
+                  style="background-color: {{item}}"
+                  data-idx="{{idx}}"
+                  bindtap="handleColorSelect"
+                >
+                  <view wx:if="{{colorIdx === idx}}" class="color-check">✓</view>
+                </view>
+              </block>
+            </view>
+          </scroll-view>
+        </view>
+      </view>
+
+      <button class="save-button button-primary" bindtap="handleSave">保存计划</button>
+    </view>
+  </view>
+</view>

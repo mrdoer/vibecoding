@@ -1,0 +1,73 @@
+<view class="page">
+  <view class="page-inner">
+    <!-- 页面标题 -->
+    <view class="header">
+      <view class="title">分组管理</view>
+      <button class="add-button button-primary" bindtap="handleAddGroup">添加分组</button>
+    </view>
+
+    <!-- 分组列表 -->
+    <view class="groups-list">
+      <block wx:for="{{groups}}" wx:key="id">
+        <view class="group-item card">
+          <view class="group-info">
+            <view class="group-color" style="background-color: {{item.color}}"></view>
+            <text class="group-name">{{item.name}}</text>
+          </view>
+          <view class="group-actions">
+            <button class="action-button edit-button" bindtap="handleEditGroup" data-id="{{item.id}}">编辑</button>
+            <button class="action-button delete-button" bindtap="handleDeleteGroup" data-id="{{item.id}}">删除</button>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 添加分组模态框 -->
+    <view class="modal-overlay" wx:if="{{showAddModal}}" bindtap="cancelAdd">
+      <view class="modal-content" catchtap="">
+        <view class="modal-header">
+          <text class="modal-title">添加分组</text>
+          <text class="modal-close" bindtap="cancelAdd">✕</text>
+        </view>
+        <view class="modal-body">
+          <view class="input-group">
+            <text class="input-label">分组名称</text>
+            <input class="input-field" 
+                   placeholder="请输入分组名称" 
+                   value="{{newGroupName}}" 
+                   bindinput="onGroupNameInput"
+                   focus="{{showAddModal}}" />
+          </view>
+          <view class="modal-actions">
+            <button class="cancel-button" bindtap="cancelAdd">取消</button>
+            <button class="confirm-button button-primary" bindtap="confirmAddGroup">确定</button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 编辑分组模态框 -->
+    <view class="modal-overlay" wx:if="{{showEditModal}}" bindtap="cancelEdit">
+      <view class="modal-content" catchtap="">
+        <view class="modal-header">
+          <text class="modal-title">编辑分组</text>
+          <text class="modal-close" bindtap="cancelEdit">✕</text>
+        </view>
+        <view class="modal-body">
+          <view class="input-group">
+            <text class="input-label">分组名称</text>
+            <input class="input-field" 
+                   placeholder="请输入分组名称" 
+                   value="{{newGroupName}}" 
+                   bindinput="onGroupNameInput"
+                   focus="{{showEditModal}}" />
+          </view>
+          <view class="modal-actions">
+            <button class="cancel-button" bindtap="cancelEdit">取消</button>
+            <button class="confirm-button button-primary" bindtap="confirmEditGroup">确定</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

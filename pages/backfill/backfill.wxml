@@ -1,0 +1,121 @@
+<view class="page">
+  <view class="page-inner">
+    <!-- 页面标题 -->
+    <view class="header">
+      <text class="title">补签</text>
+      <text class="subtitle">选择历史日期为未打卡的计划补签</text>
+    </view>
+
+    <!-- 月份切换 -->
+    <view class="month-nav">
+      <button class="nav-button" bindtap="handlePrevMonth">‹</button>
+      <text class="month-text">{{monthText}}</text>
+      <button class="nav-button" bindtap="handleNextMonth">›</button>
+    </view>
+
+    <!-- 星期标题 -->
+    <view class="weekdays">
+      <text class="weekday">日</text>
+      <text class="weekday">一</text>
+      <text class="weekday">二</text>
+      <text class="weekday">三</text>
+      <text class="weekday">四</text>
+      <text class="weekday">五</text>
+      <text class="weekday">六</text>
+    </view>
+
+    <!-- 日历网格 -->
+    <view class="calendar">
+      <block wx:for="{{days}}" wx:key="index">
+        <view class="week">
+          <block wx:for="{{item}}" wx:key="date" wx:for-item="day">
+            <view class="day {{day.isCurrentMonth ? 'current-month' : ''}} {{day.isToday ? 'today' : ''}} {{day.canBackfill ? 'can-backfill' : ''}}" 
+                  bindtap="handleDateClick" 
+                  data-date="{{day.date}}">
+              <text class="day-number">{{day.day}}</text>
+              <view class="day-indicators">
+                <block wx:if="{{day.hasRecords}}">
+                  <view class="indicator" 
+                        wx:for="{{day.records}}" 
+                        wx:key="recordId"
+                        wx:for-item="record"
+                        style="background-color: {{record.color}};">
+                  </view>
+                </block>
+              </view>
+            </view>
+          </block>
+        </view>
+      </block>
+    </view>
+
+    <!-- 日期详情模态框 -->
+    <view class="modal-overlay" wx:if="{{showDateDetail}}" bindtap="closeDateDetail">
+      <view class="modal-content" catchtap="">
+        <view class="modal-header">
+          <text class="modal-title">{{selectedDate}}</text>
+          <text class="modal-close" bindtap="closeDateDetail">✕</text>
+        </view>
+        <view class="modal-body">
+          <block wx:if="{{dateRecords.length > 0}}">
+            <view class="section-title">已打卡</view>
+            <view class="records-list">
+              <block wx:for="{{dateRecords}}" wx:key="recordId" wx:for-item="record">
+                <view class="record-item">
+                  <view class="record-color" style="background-color: {{record.color}};"></view>
+                  <view class="record-info">
+                    <text class="record-name">{{record.name}}</text>
+                    <text class="record-meta">{{record.frequencyLabel}} · {{record.cost}}h</text>
+                  </view>
+                  <text class="record-status">已打卡</text>
+                </view>
+              </block>
+            </view>
+          </block>
+          
+          <block wx:if="{{availablePlans.length > 0}}">
+            <view class="section-title">可补签</view>
+            <view class="plans-list">
+              <block wx:for="{{availablePlans}}" wx:key="id" wx:for-item="plan">
+                <view class="plan-item" bindtap="handleSelectPlan" data-id="{{plan.id}}">
+                  <view class="plan-color" style="background-color: {{plan.color}};"></view>
+                  <view class="plan-info">
+                    <text class="plan-name">{{plan.name}}</text>
+                    <text class="plan-meta">{{plan.frequencyLabel}} · {{plan.cost}}h</text>
+                  </view>
+                  <text class="plan-status">未打卡</text>
+                </view>
+              </block>
+            </view>
+          </block>
+          
+          <view wx:else class="empty-records">
+            <text>当日已全部打卡</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 补签确认模态框 -->
+    <view class="modal-overlay" wx:if="{{showConfirmModal}}" bindtap="cancelBackfill">
+      <view class="modal-content" catchtap="">
+        <view class="modal-header">
+          <text class="modal-title">确认补签</text>
+          <text class="modal-close" bindtap="cancelBackfill">✕</text>
+        </view>
+        <view class="modal-body">
+          <view class="confirm-info">
+            <view class="confirm-plan">
+              <view class="plan-color" style="background-color: {{backfillPlan.color}};"></view>
+              <text class="plan-name">{{backfillPlan.name}}</text>
+            </view>
+          </view>
+          <view class="modal-actions">
+            <button class="cancel-button" bindtap="cancelBackfill">取消</button>
+            <button class="confirm-button button-primary" bindtap="confirmBackfill">确认补签</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

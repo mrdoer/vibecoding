@@ -1,7 +1,7 @@
 {
   "miniprogramRoot": "./",
-  "projectname": "vibecoding",
-  "appid": "touristappid",
+  "projectname": "checkmango",
+  "appid": "wxe30b946605eaa5bf",
   "setting": {
     "urlCheck": false,
     "es6": true,
