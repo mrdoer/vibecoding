@@ -1,0 +1,11 @@
+{
+	"ios": {
+		"name": "mango-checkin"
+	},
+	"android": {
+		"name": "mango-checkin"
+	},
+	"common": {
+		"name": "mango-checkin"
+	}
+}
