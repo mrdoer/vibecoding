@@ -2,8 +2,11 @@ const app = getApp();
 const SWIPE_WIDTH = 320;
 let screenWidth = 375;
 
+const CELEBRATION_EMOJIS = ['🎉', '🎊', '✨', '🥳', '💪', '🎈', '🌟', '🏆', '⭐', '🔥', '💯', '👏'];
+let celebrationIdCounter = 0;
+
 Page({
-  data: { groups: [], duePlans: [], totalStats: { planCount: 0, dueCount: 0, overallRate: 0 }, showSettingsModal: false },
+  data: { groups: [], duePlans: [], totalStats: { planCount: 0, dueCount: 0, overallRate: 0 }, showSettingsModal: false, celebrationsMap: {} },
 
   onLoad() {
     screenWidth = wx.getSystemInfoSync().windowWidth;
@@ -42,6 +45,26 @@ Page({
     this.setData({ groups, duePlans, totalStats: { planCount: annotatedPlans.length, dueCount: duePlans.length, overallRate: expectedCount ? Math.round(actualCount / expectedCount * 100) : 0 } });
   },
 
+  showCelebration(planId) {
+    const emojis = [];
+    const id = 'cel_' + (++celebrationIdCounter);
+    emojis.push({
+      id,
+      emoji: CELEBRATION_EMOJIS[Math.floor(Math.random() * CELEBRATION_EMOJIS.length)],
+      x: 35 + Math.random() * 30,
+      delay: 0,
+      duration: 0.8 + Math.random() * 0.3,
+      size: 48 + Math.floor(Math.random() * 20),
+      rotate: -15 + Math.random() * 30
+    });
+    const key = `celebrationsMap.${planId}`;
+    this.setData({ [key]: emojis });
+    // 动画结束后自动清除
+    setTimeout(() => {
+      this.setData({ [key]: [] });
+    }, 1200);
+  },
+
   handleCheckIn(e) {
     const id = e.currentTarget.dataset.id;
     if (this._moving) return; // 滑动操作不触发打卡
@@ -50,10 +73,10 @@ Page({
     const plan = app.globalData.plans.find((p) => p.id === id);
     const today = app.getToday();
     if (!plan || !app.isPlanDue(plan, today)) return;
-    if (app.isRecordExists(id, today)) return wx.showToast({ title: '今日已打卡', icon: 'success' });
+    if (app.isRecordExists(id, today)) return;
     app.addRecord(id, today);
+    this.showCelebration(id);
     this.refresh();
-    wx.showToast({ title: '打卡成功', icon: 'success' });
   },
 
   // 左滑手势

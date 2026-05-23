@@ -177,10 +177,12 @@ App({
   },
 
   addGroup(name, color) {
+    const palette = ['#4caf50', '#2196f3', '#ff9800', '#e91e63', '#9c27b0', '#00bcd4', '#ff5722', '#607d8b', '#3f51b5', '#8bc34a', '#ffeb3b', '#795548'];
+    const randomColor = palette[Math.floor(Math.random() * palette.length)];
     const group = {
       id: this.generateId(),
       name,
-      color: color || '#9c27b0'
+      color: color || randomColor
     };
     this.globalData.groups.push(group);
     this.persistStorage();

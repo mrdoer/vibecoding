@@ -269,3 +269,43 @@
 .empty-group {
   padding: 22rpx 0;
 }
+
+/* 庆祝表情动画 */
+.celebration-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+  border-radius: 14rpx;
+}
+
+.celebration-emoji {
+  position: absolute;
+  bottom: 10%;
+  animation: celebFloat ease-out forwards;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+@keyframes celebFloat {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(0.3) rotate(0deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-30%) scale(1.2) rotate(10deg);
+  }
+  60% {
+    opacity: 0.9;
+    transform: translateY(-70%) scale(1) rotate(-5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-120%) scale(0.6) rotate(15deg);
+  }
+}

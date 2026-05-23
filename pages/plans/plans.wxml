@@ -24,7 +24,7 @@
               <view class="swipe-content" style="transform: translateX({{planItem.translateX}}px)"
                 data-id="{{planItem.id}}"
                 bindtouchstart="onTouchStart"
-                catchtouchmove="onTouchMove"
+                bindtouchmove="onTouchMove"
                 bindtouchend="onTouchEnd"
               >
                 <view class="plan-color" style="background: {{item.color}}"></view>

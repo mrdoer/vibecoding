@@ -45,7 +45,7 @@
                 data-id="{{planItem.id}}"
                 bindtap="handleCheckIn"
                 bindtouchstart="onTouchStart"
-                catchtouchmove="onTouchMove"
+                bindtouchmove="onTouchMove"
                 bindtouchend="onTouchEnd"
               >
                 <view class="plan-row">
@@ -54,6 +54,13 @@
                 </view>
                 <view class="plan-meta">{{planItem.frequencyLabel}} · {{planItem.cost}}h</view>
                 <view class="plan-status">连续 {{planItem.streak}} 天 · 完成率 {{planItem.completionRate}}%</view>
+                <block wx:if="{{celebrationsMap[planItem.id] && celebrationsMap[planItem.id].length}}">
+                  <view class="celebration-layer">
+                    <block wx:for="{{celebrationsMap[planItem.id]}}" wx:key="id" wx:for-item="cel">
+                      <text class="celebration-emoji" style="left: {{cel.x}}%; font-size: {{cel.size}}rpx; animation-delay: {{cel.delay}}s; animation-duration: {{cel.duration}}s; transform: rotate({{cel.rotate}}deg);">{{cel.emoji}}</text>
+                    </block>
+                  </view>
+                </block>
               </view>
             </view>
           </block>

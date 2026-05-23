@@ -1,11 +1,17 @@
 {
   "miniVersion": "v2",
-  "name": "%name%",
-  "version": "0.0.1",
+  "name": "MangoCheckin",
+  "version": "0.0.5",
   "versionCode": 100,
   "i18nFilePath": "i18n",
   "mini-ohos": {
-    "sdkVersion": "0.5.1"
+    "sdkVersion": "0.5.1",
+    "splashscreen": {
+      "startWindowIcon": "c:/Users/86187/Pictures/Saved Pictures/20220126001859_69f3d.png"
+    },
+    "icons": {
+      "foreground": "c:/Users/86187/Pictures/Saved Pictures/20220126001859_69f3d.png"
+    }
   },
   "mini-android": {
     "resourcePath": "miniapp/android/nativeResources",
@@ -19,33 +25,36 @@
       "xweb": false
     },
     "icons": {
-      "hdpi": "",
+      "hdpi": "c:/Users/86187/Pictures/Saved Pictures/20220126001859_69f3d.png",
       "xhdpi": "",
       "xxhdpi": "",
       "xxxhdpi": ""
     },
     "splashscreen": {
-      "hdpi": "",
+      "hdpi": "c:/Users/86187/Pictures/Saved Pictures/20220126001859_69f3d.png",
       "xhdpi": "",
       "xxhdpi": ""
     },
-    "enableVConsole": "open",
+    "enableVConsole": "close",
     "privacy": {
       "enable": true
+    },
+    "abi": {
+      "arm64-v8a": true
     }
   },
   "mini-ios": {
     "sdkVersion": "1.7.0",
     "toolkitVersion": "0.0.9",
     "useExtendedSdk": {
-      "WeAppOpenFuns": true,
+      "WeAppOpenFuns": false,
       "WeAppNetwork": false,
       "WeAppBluetooth": false,
       "WeAppMedia": false,
       "WeAppLBS": false,
       "WeAppOthers": false
     },
-    "enableVConsole": "open",
+    "enableVConsole": "close",
     "icons": {
       "mainIcon120": "",
       "mainIcon180": "",
@@ -55,7 +64,7 @@
       "settingsIcon87": "",
       "notificationIcon40": "",
       "notificationIcon60": "",
-      "appStore1024": ""
+      "appStore1024": "c:/Users/86187/Pictures/Saved Pictures/meishaonv.png"
     },
     "splashScreen": {
       "customImage": ""
